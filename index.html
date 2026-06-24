@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio — Leroy Keane Muhammad Del Oro Ars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0E16;
+    --bg-alt:#0D1119;
+    --panel:#11151F;
+    --panel-2:#151A24;
+    --border:#1F2630;
+    --text:#E8EAF0;
+    --text-dim:#8993A6;
+    --text-faint:#5B6477;
+    --cyan:#67E8F9;
+    --amber:#F2B544;
+    --lavender:#B9A6FF;
+    --green:#4ADE80;
+    --mono:'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+    --sans:'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --maxw:920px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:42px 42px;
+    pointer-events:none;
+    z-index:0;
+  }
+  a{color:var(--cyan); text-decoration:none;}
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--cyan);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+  .container{max-width:var(--maxw); margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+  .section{padding:88px 0;}
+  .section.hero{padding-top:64px; padding-bottom:96px;}
+
+  /* ---------- top chrome ---------- */
+  .winbar{
+    padding:14px 24px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border-bottom:1px solid var(--border);
+    background:var(--bg-alt);
+    position:relative;
+    z-index:2;
+  }
+  .winbar .dot{width:11px; height:11px; border-radius:50%; display:inline-block;}
+  .dot-red{background:#FF5F57;}
+  .dot-yellow{background:#FEBC2E;}
+  .dot-green{background:#28C840;}
+  .winbar .title{
+    margin:0 auto;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-faint);
+    transform:translateX(-22px);
+  }
+
+  nav.tabs{
+    position:sticky;
+    top:0;
+    z-index:10;
+    display:flex;
+    gap:2px;
+    overflow-x:auto;
+    background:var(--bg-alt);
+    border-bottom:1px solid var(--border);
+    scrollbar-width:none;
+    padding:0 16px;
+  }
+  nav.tabs::-webkit-scrollbar{display:none;}
+  nav.tabs a{
+    flex:0 0 auto;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-dim);
+    padding:12px 14px;
+    border-bottom:2px solid transparent;
+    white-space:nowrap;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  nav.tabs a:hover{color:var(--text);}
+  nav.tabs a.active{
+    color:var(--cyan);
+    border-bottom-color:var(--cyan);
+  }
+
+  /* ---------- shared prompt / panel styles ---------- */
+  .prompt-line{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--text-dim);
+    margin:0 0 18px;
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .prompt-user{color:var(--green);}
+  .prompt-path{color:var(--cyan);}
+  .prompt-dollar{color:var(--text-faint);}
+  .prompt-cmd{color:var(--text);}
+
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:28px;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+
+  h2.section-heading{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    margin:0 0 6px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 180px;
+    gap:40px;
+    align-items:center;
+  }
+  .hero-name{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:clamp(34px, 6vw, 54px);
+    margin:0 0 10px;
+    line-height:1.1;
+    letter-spacing:-0.01em;
+  }
+  .hero-role{
+    font-family:var(--sans);
+    font-weight:600;
+    font-size:18px;
+    color:var(--text-dim);
+    margin:0 0 16px;
+  }
+  .hero-tagline{
+    font-family:var(--mono);
+    font-size:15px;
+    color:var(--amber);
+    min-height:22px;
+    margin:0 0 22px;
+  }
+  .cursor-blink{
+    display:inline-block;
+    animation:blink 1s steps(2, start) infinite;
+    color:var(--amber);
+  }
+  @keyframes blink{ to{ opacity:0; } }
+
+  .status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--green);
+    background:rgba(74,222,128,0.08);
+    border:1px solid rgba(74,222,128,0.25);
+    padding:6px 12px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  .status-dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 0 0 rgba(74,222,128,0.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(74,222,128,0.5); }
+    70%{ box-shadow:0 0 0 7px rgba(74,222,128,0); }
+    100%{ box-shadow:0 0 0 0 rgba(74,222,128,0); }
+  }
+
+  .hero-flags{display:flex; gap:10px; flex-wrap:wrap;}
+  .flag{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-dim);
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    padding:5px 10px;
+    border-radius:6px;
+  }
+  .flag em{color:var(--cyan); font-style:normal;}
+
+  .hero-avatar-wrap{position:relative; display:flex; justify-content:center;}
+  .glow{
+    position:absolute;
+    width:200px; height:200px;
+    background:radial-gradient(circle, rgba(103,232,249,0.25), transparent 70%);
+    filter:blur(10px);
+    z-index:0;
+  }
+  .avatar{
+    position:relative;
+    z-index:1;
+    width:140px; height:140px;
+    border-radius:22px;
+    background:linear-gradient(145deg, var(--panel-2), var(--bg-alt));
+    border:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .avatar span:first-child{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:36px;
+    color:var(--text);
+  }
+  .avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center top;
+    display:block;
+  }
+  .avatar-dot{
+    position:absolute;
+    bottom:8px; right:8px;
+    width:16px; height:16px;
+    border-radius:50%;
+    background:var(--green);
+    border:3px solid var(--bg);
+  }
+
+  /* ---------- about ---------- */
+  .frontmatter{
+    font-family:var(--mono);
+    font-size:13.5px;
+    line-height:1.7;
+    margin:0 0 20px;
+    color:var(--text-dim);
+    overflow-x:auto;
+  }
+  .fm-rule{color:var(--text-faint);}
+  .tok-key{color:var(--cyan);}
+  .about-body{
+    margin:0;
+    padding-top:18px;
+    border-top:1px solid var(--border);
+    color:var(--text-dim);
+    font-size:15.5px;
+  }
+
+  /* ---------- skills ---------- */
+  pre.code-block{
+    font-family:var(--mono);
+    font-size:13.5px;
+    line-height:1.8;
+    margin:0;
+    overflow-x:auto;
+    color:var(--text);
+  }
+  .tok-k{color:var(--cyan);}
+  .tok-s{color:var(--amber);}
+  .tok-p{color:var(--text-faint);}
+
+  /* ---------- projects ---------- */
+  .ls-caption{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-faint);
+    margin:0 0 20px;
+  }
+  .project-grid{display:flex; flex-direction:column; gap:18px;}
+  .project-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:24px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .project-card:hover{
+    border-color:rgba(103,232,249,0.4);
+    transform:translateY(-2px);
+  }
+  .project-meta{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-faint);
+    margin:0 0 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .proj-tags{display:flex; gap:6px; flex-wrap:wrap;}
+  .tag{
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    color:var(--lavender);
+    padding:2px 8px;
+    border-radius:5px;
+    font-size:11.5px;
+  }
+  .project-title{
+    font-family:var(--sans);
+    font-weight:700;
+    font-size:19px;
+    margin:0 0 8px;
+  }
+  .project-desc{
+    color:var(--text-dim);
+    font-size:14.5px;
+    margin:0 0 16px;
+  }
+  .project-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .proj-link{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-faint);
+  }
+
+  /* ---------- education ---------- */
+  .log-line{
+    font-family:var(--mono);
+    font-size:13.5px;
+    color:var(--text-dim);
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    align-items:baseline;
+  }
+  .log-line:last-child{border-bottom:none;}
+  .log-time{color:var(--text-faint);}
+  .log-tag{
+    font-size:11px;
+    padding:2px 8px;
+    border-radius:4px;
+    font-weight:600;
+  }
+  .tag-enrolled{background:rgba(103,232,249,0.12); color:var(--cyan);}
+  .tag-course{background:rgba(185,166,255,0.12); color:var(--lavender);}
+  .tag-status{background:rgba(74,222,128,0.12); color:var(--green);}
+
+  /* ---------- contact ---------- */
+  .contact-flags{display:flex; flex-direction:column; gap:10px; margin-bottom:26px;}
+  .flag-link{
+    font-family:var(--mono);
+    font-size:14px;
+    color:var(--text-dim);
+    display:flex;
+    gap:10px;
+    padding:10px 14px;
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    border-radius:8px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .flag-link:hover{border-color:var(--cyan); color:var(--text);}
+  .flag-link::before{content:""; color:var(--amber);}
+  .flag-link span{color:var(--cyan);}
+  .cta-button{
+    display:inline-flex;
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:14px;
+    color:var(--bg);
+    background:var(--cyan);
+    padding:13px 24px;
+    border-radius:8px;
+    transition:opacity .15s ease;
+  }
+  .cta-button:hover{opacity:.85;}
+
+  /* ---------- footer ---------- */
+  .footer{
+    border-top:1px solid var(--border);
+    padding:28px 0 50px;
+    text-align:center;
+  }
+  .footer p{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-faint);
+    margin:0;
+  }
+  .status-dot-inline{
+    display:inline-block;
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--green);
+    margin:0 2px;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:720px){
+    .hero-grid{grid-template-columns:1fr; text-align:left;}
+    .hero-avatar-wrap{order:-1; justify-content:flex-start; margin-bottom:8px;}
+    .avatar{width:96px; height:96px; border-radius:18px;}
+    .avatar span:first-child{font-size:26px;}
+    .section{padding:64px 0;}
+    .winbar .title{display:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="winbar">
+    <span class="dot dot-red" aria-hidden="true"></span>
+    <span class="dot dot-yellow" aria-hidden="true"></span>
+    <span class="dot dot-green" aria-hidden="true"></span>
+    <p class="title">portofolio</p>
+  </div>
+
+  <nav class="tabs" id="tabNav">
+    <a href="#whoami" data-section="whoami" class="active">Tentang Saya</a>
+    <a href="#about" data-section="about">Identitas Diri</a>
+    <a href="#skills" data-section="skills">Keahlian</a>
+    <a href="#projects" data-section="projects">Proyek</a>
+    <a href="#education" data-section="education">Pendidikan</a>
+    <a href="#contact" data-section="contact">Kontak</a>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section id="whoami" class="section hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="prompt-line">
+          <span class="prompt-user">leroyars01@gmail.com</span><span class="prompt-path">:~</span><span class="prompt-dollar">$</span>
+          <span class="prompt-cmd">Tentang Saya</span>
+        </p>
+        <!-- EDIT: ganti dengan nama lengkapmu -->
+        <h1 class="hero-name">Leroy Keane Muhammad Del Oro Ars</h1>
+        <p class="hero-role">Mahasiswa Sistem dan Teknologi Informasi</p>
+        <p class="hero-tagline"><span id="typedTagline"></span><span class="cursor-blink">▌</span></p>
+        <div class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          status: open untuk kesempatan magang
+        </div>
+        <div class="hero-flags">
+          <!-- EDIT: ganti lokasi & fokus bidang -->
+          <span class="flag">--lokasi <em>Bandung, Indonesia</em></span>
+          <span class="flag">--fokus <em>Web Development &amp; Data</em></span>
+        </div>
+      </div>
+      <div class="hero-avatar-wrap">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="avatar">
+          <img src="foto-profil.jpg" alt="Foto Leroy Keane Muhammad Del Oro Ars">
+          <span class="avatar-dot" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="section">
+    <div class="container">
+      <p class="prompt-line">
+        <span class="prompt-user">leroyars01@gmail.com</span><span class="prompt-path">:~</span><span class="prompt-dollar">$</span>
+        <span class="prompt-cmd">Identitas Diri</span>
+      </p>
+      <div class="panel reveal">
+        <pre class="frontmatter"><code><span class="fm-rule">---</span>
+<span class="tok-key">nama</span>: Leroy Keane Muhammad Del Oro Ars
+<span class="tok-key">jurusan</span>: Sistem dan Teknologi Informasi
+<span class="tok-key">domisili</span>: Bandung, Indonesia
+<span class="tok-key">fokus</span>: [Web Development, Analisis Data]
+<span class="tok-key">status</span>: mencari kesempatan magang
+<span class="fm-rule">---</span></code></pre>
+        <!-- EDIT: tulis 3-4 kalimat tentang dirimu sendiri di sini -->
+        <p class="about-body">
+          Halo! Saya mahasiswa Sistem dan Teknologi Informasi di Institut Teknologi Bandung, tertarik pada pengembangan
+          web dan analisis data. Selama kuliah saya terbiasa mengerjakan studi kasus nyata, mulai dari merancang
+          basis data sampai membangun aplikasi sederhana. Saya sedang mencari kesempatan magang untuk belajar
+          langsung dari tim profesional dan berkontribusi pada proyek nyata.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" class="section">
+    <div class="container">
+      <p class="prompt-line">
+        <span class="prompt-user">leroyars01@gmail.com</span><span class="prompt-path">:~</span><span class="prompt-dollar">$</span>
+        <span class="prompt-cmd">Keahlian</span>
+      </p>
+      <div class="panel reveal">
+        <!-- EDIT: sesuaikan daftar skill dengan kemampuanmu yang sebenarnya -->
+        <pre class="code-block"><code><span class="tok-p">{</span>
+  <span class="tok-k">"bahasa_pemrograman"</span><span class="tok-p">:</span> [<span class="tok-s">"Python"</span><span class="tok-p">,</span> <span class="tok-s">"JavaScript"</span><span class="tok-p">,</span> <span class="tok-s">"SQL"</span><span class="tok-p">,</span> <span class="tok-s">"PHP"</span>]<span class="tok-p">,</span>
+  <span class="tok-k">"tools_framework"</span><span class="tok-p">:</span> [<span class="tok-s">"Git"</span><span class="tok-p">,</span> <span class="tok-s">"Laravel"</span><span class="tok-p">,</span> <span class="tok-s">"React"</span><span class="tok-p">,</span> <span class="tok-s">"Figma"</span>]<span class="tok-p">,</span>
+  <span class="tok-k">"konsep"</span><span class="tok-p">:</span> [<span class="tok-s">"Desain Basis Data"</span><span class="tok-p">,</span> <span class="tok-s">"Analisis Data"</span><span class="tok-p">,</span> <span class="tok-s">"UI/UX Dasar"</span>]<span class="tok-p">,</span>
+  <span class="tok-k">"soft_skill"</span><span class="tok-p">:</span> [<span class="tok-s">"Problem Solving"</span><span class="tok-p">,</span> <span class="tok-s">"Kerja Tim"</span><span class="tok-p">,</span> <span class="tok-s">"Komunikasi"</span><span class="tok-p">,</span> <span class="tok-s">"Manajemen Waktu"</span>]
+<span class="tok-p">}</span></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="section">
+    <div class="container">
+      <p class="prompt-line">
+        <span class="prompt-user">leroyars@gmail.com</span><span class="prompt-path">:~</span><span class="prompt-dollar">$</span>
+        <span class="prompt-cmd">Proyek</span>
+      </p>
+
+      <!-- EDIT: ganti ketiga project contoh ini dengan project nyatamu -->
+      <div class="project-grid">
+        <article class="project-card reveal">
+          <p class="project-meta">Tools ·
+            <span class="proj-tags"><span class="tag">Odoo</span><span class="tag">Lucidchart</span><span class="tag">Canva</span></span>
+          </p>
+          <h3 class="project-title">Mengintegrasi Sistem Manajemen Restoran untuk Mbience Garden Bistro</h3>
+          <p class="project-desc">Aplikasi untuk mencatat keluar-masuk stok barang gudang, lengkap dengan
+            laporan otomatis dan manajemen hak akses pengguna berdasarkan peran. Aplikasi dapat memproses pesanan digital,
+            transaksi penjualan, mengintegrasi data keuangan, dan menganalisis penyusunan laporan keuangan.</p>
+          <div class="project-links">
+            <span class="proj-link">→ live demo: [https://drive.google.com/file/d/1A9AuzMKuiIdGno_DHrsCpzITb8sCAUbJ/view?usp=sharing]</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <p class="project-meta">Tools ·
+            <span class="proj-tags"><span class="tag">Python</span><span class="tag">Matplotlib</span><span class="tag">Kaggle</span></span>
+          </p>
+          <h3 class="project-title">Analisis Faktor Pendorong Fraud pada Data Transaksi Digital</h3>
+          <p class="project-desc">Mengolah data dari dataset Digital Payment Fraud Detection Benchmark seperti karakteristik penipuan,
+            nilai transaksi, risiko alamat IP, dan aktivitas internasional untuk mengembangkan sistem deteksi fraud yang lebih akurat 
+            untuk mencegah kerugian bagi masyarakat</p>
+          <div class="project-links">
+            <span class="proj-link">→ source: [https://docs.google.com/document/d/1DAoEv8gkHqE183RJVSd-eOG2B43E5CTy_ai0dJMhQig/edit?usp=sharing]</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <p class="project-meta">Tools ·
+            <span class="proj-tags"><span class="tag">Canva</span><span class="tag">Capcut</span><span class="tag">Photogrid</span></span>
+          </p>
+          <h3 class="project-title">Publication Specialist untuk "Myself" Visual Novel Game</h3>
+          <p class="project-desc">Mempublikasikan hasil karya kelompok dalam bentuk game melalui sosial media seperti Instagram dan tiktok.
+            Membuat Pre-Release Teaser untuk game ini dalam bentuk short film.</p>
+          <div class="project-links">
+            <span class="proj-link">→ link game: [https://adin888.itch.io/myself]</span>
+            <span class="proj-link">→ link tiktok: [www.tiktok.com/@myselfvisual]</span>
+            <span class="proj-link">→ link instagram: [https://www.instagram.com/myself.visual?utm_source=qr]</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section id="education" class="section">
+    <div class="container">
+      <p class="prompt-line">
+        <span class="prompt-user">leroyars01@gmail.com</span><span class="prompt-path">:~</span><span class="prompt-dollar">$</span>
+        <span class="prompt-cmd">Pendidikan</span>
+      </p>
+      <div class="panel reveal">
+        <div class="log-line">
+          <span class="log-time">[2020-07]</span>
+          <span class="log-tag tag-enrolled">ENROLLED</span>
+          SMA PGII 1 BANDUNG — Jurusan MIPA
+        </div>
+        <div class="log-line">
+          <span class="log-time">[2024-08]</span>
+          <span class="log-tag tag-enrolled">ENROLLED</span>
+          Universitas Gadjah Mada — S1 Teknik Fisika
+        </div>
+        <div class="log-line">
+          <span class="log-time">[2025-08]</span>
+          <span class="log-tag tag-enrolled">ENROLLED</span>
+          Institut Teknologi Bandung — S1 Sistem dan Teknologi Informasi
+        </div>                
+        <div class="log-line">
+          <span class="log-time">[2026-06]</span>
+          <span class="log-tag tag-status">STATUS</span>
+          Semester 2 — Mahasiswa Sistem dan Teknologi informasi Institut Teknologi Bandung
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="section">
+    <div class="container">
+      <p class="prompt-line">
+        <span class="prompt-user">leroyars01@gmail.com</span><span class="prompt-path">:~</span><span class="prompt-dollar">$</span>
+        <span class="prompt-cmd">Kontak</span>
+      </p>
+      <div class="panel reveal">
+        <div class="contact-flags">
+          <a class="flag-link" href="mailto:leroyars01@gmail.com">--email <span>leroyars01@gmail.com</span></a>
+          <a class="flag-link" href="https://linkedin.com/in/leroykeane" target="_blank" rel="noopener">--linkedin <span>linkedin.com/in/leroykeane</span></a>
+          <a class="flag-link" href="https://github.com/leroyykeanee" target="_blank" rel="noopener">--github <span>github.com/leroyykeanee</span></a>
+        </div>
+        <a class="cta-button" href="mailto:email@contoh.com">Kirim Email →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 Leroy Keane Muhammad Del Oro Ars · dibangun dengan HTML, CSS &amp; JS · <span class="status-dot-inline"></span> status: online</p>
+  </footer>
+
+<script>
+  // typing effect for hero tagline
+  (function(){
+    var el = document.getElementById('typedTagline');
+    var text = "mencari kesempatan magang di bidang web development & analisis data";
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced){ el.textContent = text; return; }
+    var i = 0;
+    function type(){
+      if(i <= text.length){
+        el.textContent = text.slice(0, i);
+        i++;
+        setTimeout(type, 28);
+      }
+    }
+    type();
+  })();
+
+  // scroll reveal
+  (function(){
+    var items = document.querySelectorAll('.reveal');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced){
+      items.forEach(function(it){ it.classList.add('is-visible'); });
+      return;
+    }
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach(function(it){ obs.observe(it); });
+  })();
+
+  // scroll-spy nav
+  (function(){
+    var sections = document.querySelectorAll('section[id]');
+    var links = document.querySelectorAll('nav.tabs a');
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var id = entry.target.getAttribute('id');
+          links.forEach(function(link){
+            link.classList.toggle('active', link.getAttribute('data-section') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+    sections.forEach(function(sec){ obs.observe(sec); });
+  })();
+</script>
+
+</body>
+</html>
